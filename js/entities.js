@@ -13,10 +13,10 @@ class Player {
 
         this.vx = 0;
         this.vy = 0;
-        this.speed = 2.2;
-        this.jumpForce = -10.4;
-        this.gravity = 0.46;
-        this.maxFallSpeed = 11;
+        this.speed = 3.1;
+        this.jumpForce = -12.5;
+        this.gravity = 0.66;
+        this.maxFallSpeed = 13.2;
 
         this.onGround = false;
         this.wasOnGround = false;
@@ -440,7 +440,7 @@ class Guard {
         this.h = 48;
         this.minX = config.minX;
         this.maxX = config.maxX;
-        this.speed = config.speed ? Math.min(config.speed, 1.0) : 0.9;
+        this.speed = config.speed ? Math.min(config.speed, 1.35) : 1.2;
         this.dir = config.dir || 1;
         this.visionRange = config.range ? Math.min(115, Math.max(85, config.range)) : 95;
         this.visionAngle = 0.28;

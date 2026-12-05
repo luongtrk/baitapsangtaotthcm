@@ -47,6 +47,7 @@ class GameEngine {
         this.isPaused = false;
         this.animationFrameId = null;
         this.fixedStep = 1000 / 60;
+        this.gameSpeed = 1.4;
         this.accumulator = 0;
         this.maxFrameDelta = 100;
         this.lastTime = 0;
@@ -494,15 +495,16 @@ class GameEngine {
 
         let renderDt = 0;
         if (!this.isPaused) {
-            renderDt = frameDelta / 1000;
-            this.accumulator += frameDelta;
-            const maxAccumulator = this.fixedStep * 5;
+            const scaledDelta = frameDelta * this.gameSpeed;
+            renderDt = scaledDelta / 1000;
+            this.accumulator += scaledDelta;
+            const maxAccumulator = this.fixedStep * 8;
             if (this.accumulator > maxAccumulator) {
                 this.accumulator = maxAccumulator;
             }
 
             while (this.accumulator >= this.fixedStep) {
-                this.update(this.fixedStep / 1000);
+                this.update((this.fixedStep / 1000) / this.gameSpeed);
                 this.accumulator -= this.fixedStep;
                 if (this.isPaused || !this.isRunning) {
                     this.accumulator = 0;
