@@ -14,9 +14,9 @@ class Player {
         this.vx = 0;
         this.vy = 0;
         this.speed = 3.1;
-        this.jumpForce = -12.5;
-        this.gravity = 0.66;
-        this.maxFallSpeed = 13.2;
+        this.jumpForce = -14.0;
+        this.gravity = 0.83;
+        this.maxFallSpeed = 15.0;
 
         this.onGround = false;
         this.wasOnGround = false;
