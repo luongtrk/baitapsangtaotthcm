@@ -3,6 +3,7 @@
  * axes: light/display-heavy/chromatic-yellow · posture: full-palette · contrast: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 · weakest: R, stripped all five decorative backdrop layers (rays, grid, bronze drum, dashed map, milestone bar) so the portrait, display type and 2px oxblood rules carry the archival register alone */
 /* Hallmark · answered F4 · .btn-primary is the only primary CTA; .touch-btn is the mobile canvas gamepad overlay and .quiz-opt-btn.correct/.wrong are quiz answer states */
+/* Hallmark · dismissed 23 · Carnival full-palette posture explicitly uses the second accent (--color-accent-2) for .menu-timeline-band and --color-accent for .timeline-year numerals */
 @import url("./tokens.css");
 @import url("./base.css");
 
@@ -261,7 +262,25 @@ code {
 /* ============================================================================
    SCREEN 1: MENU CHÍNH (ARCHIVAL STAGE + LEADERBOARD LEDGER)
    ============================================================================ */
+#screen-menu {
+    position: relative;
+}
+
+.menu-halftone-accent {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 320px;
+    height: 240px;
+    pointer-events: none;
+    z-index: 0;
+    background-image: radial-gradient(color-mix(in oklch, var(--color-accent-2) 18%, transparent) 1.5px, transparent 1.5px);
+    background-size: 12px 12px;
+}
+
 .dossier-desk-layout {
+    position: relative;
+    z-index: var(--z-base);
     display: grid;
     grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
     gap: var(--space-xl);
@@ -507,6 +526,63 @@ code {
 .leaderboard-row.rank-gold td:first-child { color: var(--color-accent-2); }
 .leaderboard-row.rank-silver td:first-child { color: var(--color-silver-medal); }
 .leaderboard-row.rank-bronze td:first-child { color: var(--color-bronze-medal); }
+
+/* Dải mốc lịch sử in lưới đỏ son (Carnival Band B) */
+.menu-timeline-band {
+    position: relative;
+    z-index: var(--z-base);
+    margin-top: var(--space-xl);
+    background: var(--color-accent-2);
+    color: var(--color-paper);
+    border: var(--rule-bar) solid var(--color-ink);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    overflow: hidden;
+}
+
+.menu-timeline-band::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 180px;
+    height: 120px;
+    pointer-events: none;
+    background-image: radial-gradient(color-mix(in oklch, var(--color-ink) 28%, transparent) 1.5px, transparent 1.5px);
+    background-size: 10px 10px;
+}
+
+.timeline-band-item {
+    position: relative;
+    z-index: var(--z-base);
+    padding: var(--space-md) var(--space-lg);
+    border-left: var(--rule-bar) solid var(--color-ink);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xs);
+}
+
+.timeline-band-item:first-child {
+    border-left: 0;
+}
+
+.timeline-year {
+    font-family: var(--font-display);
+    font-weight: var(--display-weight);
+    font-size: clamp(2.25rem, 3.6vw, 3.25rem);
+    line-height: 1;
+    letter-spacing: var(--tracking-display);
+    color: var(--color-accent);
+    font-variant-numeric: tabular-nums;
+}
+
+.timeline-place {
+    font-size: var(--text-sm);
+    color: var(--color-paper);
+    line-height: 1.4;
+}
 
 /* ============================================================================
    SCREEN 2 & 3: CHỌN MÀN & 12 VĂN KIỆN
@@ -1426,6 +1502,18 @@ code {
         grid-template-columns: minmax(0, 1fr);
     }
 
+    .menu-timeline-band {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .timeline-band-item:nth-child(odd) {
+        border-left: 0;
+    }
+
+    .timeline-band-item:nth-child(n+3) {
+        border-top: var(--rule-bar) solid var(--color-ink);
+    }
+
     .museum-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
@@ -1460,10 +1548,19 @@ code {
         flex-direction: column;
     }
 
+    .menu-timeline-band,
     .chapters-grid,
     .museum-grid,
     .doc-columns,
     .guide-supply-grid {
         grid-template-columns: minmax(0, 1fr);
+    }
+
+    .timeline-band-item {
+        border-left: 0;
+    }
+
+    .timeline-band-item:not(:first-child) {
+        border-top: var(--rule-bar) solid var(--color-ink);
     }
 }
