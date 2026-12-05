@@ -46,6 +46,10 @@ class GameEngine {
         this.isRunning = false;
         this.isPaused = false;
         this.animationFrameId = null;
+        this.fixedStep = 1000 / 60;
+        this.accumulator = 0;
+        this.maxFrameDelta = 100;
+        this.lastTime = 0;
 
         this.initInputListeners();
     }
@@ -101,6 +105,13 @@ class GameEngine {
             if (e.key === "ArrowRight" || e.key.toLowerCase() === "d") this.controls.right = false;
             if (e.key === "ArrowDown" || e.key.toLowerCase() === "s") this.controls.down = false;
             if (e.key === "ArrowUp" || e.key.toLowerCase() === "w" || e.key === " ") this.controls.up = false;
+        });
+
+        document.addEventListener("visibilitychange", () => {
+            if (!document.hidden) {
+                this.lastTime = performance.now();
+                this.accumulator = 0;
+            }
         });
 
         // Điều khiển cảm ứng trên mobile
@@ -388,6 +399,8 @@ class GameEngine {
             this.chapterStartTime = this.playTime;
         }
         this.score = this.chapterStartScore;
+        this.accumulator = 0;
+        this.lastTime = performance.now();
         this.updateHUD();
     }
 
@@ -440,8 +453,9 @@ class GameEngine {
     start() {
         if (!this.isRunning) {
             this.isRunning = true;
+            this.accumulator = 0;
             this.lastTime = performance.now();
-            this.loop();
+            this.animationFrameId = requestAnimationFrame((ts) => this.loop(ts));
         }
     }
 
@@ -451,22 +465,50 @@ class GameEngine {
 
     resume() {
         this.isPaused = false;
+        this.accumulator = 0;
         this.lastTime = performance.now();
     }
 
     stop() {
         this.isRunning = false;
+        this.accumulator = 0;
         if (this.animationFrameId) {
             cancelAnimationFrame(this.animationFrameId);
             this.animationFrameId = null;
         }
     }
 
-    loop() {
+    loop(timestamp) {
         if (!this.isRunning) return;
 
+        const now = typeof timestamp === "number" ? timestamp : performance.now();
+        if (!this.lastTime) {
+            this.lastTime = now;
+        }
+
+        let frameDelta = now - this.lastTime;
+        this.lastTime = now;
+
+        if (frameDelta < 0) frameDelta = 0;
+        if (frameDelta > this.maxFrameDelta) frameDelta = this.maxFrameDelta;
+
+        let renderDt = 0;
         if (!this.isPaused) {
-            this.update();
+            renderDt = frameDelta / 1000;
+            this.accumulator += frameDelta;
+            const maxAccumulator = this.fixedStep * 5;
+            if (this.accumulator > maxAccumulator) {
+                this.accumulator = maxAccumulator;
+            }
+
+            while (this.accumulator >= this.fixedStep) {
+                this.update(this.fixedStep / 1000);
+                this.accumulator -= this.fixedStep;
+                if (this.isPaused || !this.isRunning) {
+                    this.accumulator = 0;
+                    break;
+                }
+            }
         }
 
         this.renderer.render({
@@ -485,24 +527,19 @@ class GameEngine {
             stars: this.stars,
             particles: this.particles,
             cameraX: this.cameraX,
-            screenShake: this.screenShake
+            screenShake: this.screenShake,
+            renderDt
         });
 
-        this.animationFrameId = requestAnimationFrame(() => this.loop());
+        this.animationFrameId = requestAnimationFrame((ts) => this.loop(ts));
     }
 
-    update() {
+    update(stepSec = 1 / 60) {
         if (!this.player || !this.currentLevel) return;
 
-        // Đồng hồ thời gian thực
-        const now = performance.now();
-        if (this.lastTime) {
-            const dt = (now - this.lastTime) / 1000;
-            if (dt > 0 && dt < 0.5) {
-                this.playTime += dt;
-            }
+        if (stepSec > 0 && stepSec < 0.5) {
+            this.playTime += stepSec;
         }
-        this.lastTime = now;
 
         const currentSec = Math.floor(this.playTime);
         if (this._lastHudSec !== currentSec) {

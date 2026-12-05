@@ -322,7 +322,8 @@ class GameRenderer {
 
     // Vòng lặp vẽ chính
     render(gameState) {
-        this.time += 0.025;
+        const renderDt = (gameState && typeof gameState.renderDt === "number") ? gameState.renderDt : (1 / 60);
+        this.time += renderDt * 1.5;
         const ctx = this.ctx;
         const rawW = this.canvas.width;
         const rawH = this.canvas.height;
