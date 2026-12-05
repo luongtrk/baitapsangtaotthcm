@@ -2,146 +2,95 @@
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Theo Dấu Chân Người - Bài Tập Sáng Tạo Tư Tưởng Hồ Chí Minh</title>
-    <!-- Google Fonts: Oswald (Tiêu đề góc cạnh), Be Vietnam Pro (Nội dung), Courier Prime (Số liệu) -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Trò chơi hành động lén lút lịch sử tái hiện hành trình tìm đường cứu nước của Chủ tịch Hồ Chí Minh từ 1911 đến 1945 cùng 12 văn kiện tư tưởng.">
+    <title>Theo Dấu Chân Người, Bài Tập Sáng Tạo Tư Tưởng Hồ Chí Minh</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600&family=Big+Shoulders+Display:wght@800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
-    <!-- Font Awesome 6 Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer">
 </head>
 <body>
 
-    <!-- Khung trang trí nền Menu Lịch sử & Tư tưởng Hồ Chí Minh -->
-    <div class="historical-bg-decor" aria-hidden="true">
-        <div class="bg-rays"></div>
-        <svg class="bg-bronze-drum" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="200" cy="200" r="192" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="6 6"/>
-            <circle cx="200" cy="200" r="175" fill="none" stroke="currentColor" stroke-width="1.5"/>
-            <circle cx="200" cy="200" r="142" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="14 8"/>
-            <circle cx="200" cy="200" r="110" fill="none" stroke="currentColor" stroke-width="1.5"/>
-            <circle cx="200" cy="200" r="76" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4"/>
-            <!-- Ngôi sao 5 cánh cách mạng ở tâm trống đồng -->
-            <polygon points="200,128 217,178 270,178 227,209 243,259 200,228 157,259 173,209 130,178 183,178" fill="currentColor" opacity="0.22"/>
-            <!-- Đường kinh tuyến / vĩ tuyến hành trình năm châu -->
-            <line x1="8" y1="200" x2="392" y2="200" stroke="currentColor" stroke-width="1" stroke-dasharray="5 5"/>
-            <line x1="200" y1="8" x2="200" y2="392" stroke="currentColor" stroke-width="1" stroke-dasharray="5 5"/>
-        </svg>
-        <svg class="bg-journey-map" viewBox="0 0 1200 600" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-            <!-- Đường hải trình & hành trình cứu nước 1911 - 1945 -->
-            <path d="M 60,510 Q 260,390 420,250 T 760,160 T 1120,440" fill="none" stroke="currentColor" stroke-width="2.2" stroke-dasharray="10 8"/>
-            <circle cx="60" cy="510" r="6" fill="currentColor"/>
-            <circle cx="420" cy="250" r="6" fill="currentColor"/>
-            <circle cx="760" cy="160" r="6" fill="currentColor"/>
-            <circle cx="1120" cy="440" r="7" fill="currentColor"/>
-        </svg>
-        <div class="bg-milestone-timeline">
-            <span class="bg-milestone">1911 • BẾN NHÀ RỒNG</span>
-            <span class="bg-milestone-line"></span>
-            <span class="bg-milestone">1920 • LUẬN CƯƠNG LÊNIN</span>
-            <span class="bg-milestone-line"></span>
-            <span class="bg-milestone">1930 • ĐẢNG CỘNG SẢN VN</span>
-            <span class="bg-milestone-line"></span>
-            <span class="bg-milestone">1941 • PÁC BÓ CAO BẰNG</span>
-            <span class="bg-milestone-line"></span>
-            <span class="bg-milestone m-highlight">1945 • TUYÊN NGÔN ĐỘC LẬP</span>
-        </div>
-    </div>
-
-    <!-- Thanh công cụ trên cùng góc cạnh -->
     <header class="app-header">
-        <div class="brand-logo">
-            <span class="brand-star"><i class="fa-solid fa-star"></i></span>
-            <div class="brand-text-block">
-                <span class="brand-subject-tag">BÀI TẬP SÁNG TẠO • TƯ TƯỞNG HỒ CHÍ MINH</span>
-                <span class="brand-main-title">THEO DẤU CHÂN NGƯỜI <small class="brand-year-sub">[1911–1945]</small></span>
+        <div class="header-inner">
+            <div class="brand-logo">
+                <span class="brand-star" aria-hidden="true"><i class="fa-solid fa-star"></i></span>
+                <div class="brand-text-block">
+                    <span class="brand-main-title">Theo Dấu Chân Người</span>
+                    <span class="brand-year-sub">Tư tưởng Hồ Chí Minh, 1911 đến 1945</span>
+                </div>
             </div>
-        </div>
-        <div class="header-actions">
-            <button id="btn-toggle-bgm" class="btn btn-sm btn-icon" title="Tắt / Bật Nhạc nền"><i class="fa-solid fa-music"></i></button>
-            <button id="btn-open-sound-settings" class="btn btn-sm btn-icon" title="Cài đặt âm lượng"><i class="fa-solid fa-sliders"></i></button>
-            <button id="btn-toggle-sound" class="btn btn-sm btn-icon" title="Tắt / Bật Toàn bộ âm thanh"><i class="fa-solid fa-volume-high"></i></button>
-            <button id="btn-next-track" class="btn btn-sm btn-icon" title="Đổi nhạc nền"><i class="fa-solid fa-forward-step"></i></button>
-            <button id="btn-toggle-fullscreen" class="btn btn-sm btn-icon" title="Toàn màn hình"><i class="fa-solid fa-expand"></i></button>
-            <button id="btn-guide-top" class="btn btn-sm btn-outline-subtle"><i class="fa-solid fa-book-open"></i> Hướng Dẫn</button>
+            <div class="header-actions">
+                <button type="button" id="btn-toggle-bgm" class="btn btn-sm btn-icon" title="Tắt hoặc bật nhạc nền" aria-label="Tắt hoặc bật nhạc nền"><i class="fa-solid fa-music" aria-hidden="true"></i></button>
+                <button type="button" id="btn-open-sound-settings" class="btn btn-sm btn-icon" title="Cài đặt âm lượng" aria-label="Cài đặt âm lượng"><i class="fa-solid fa-sliders" aria-hidden="true"></i></button>
+                <button type="button" id="btn-toggle-sound" class="btn btn-sm btn-icon" title="Tắt hoặc bật toàn bộ âm thanh" aria-label="Tắt hoặc bật toàn bộ âm thanh"><i class="fa-solid fa-volume-high" aria-hidden="true"></i></button>
+                <button type="button" id="btn-next-track" class="btn btn-sm btn-icon" title="Đổi nhạc nền" aria-label="Đổi nhạc nền"><i class="fa-solid fa-forward-step" aria-hidden="true"></i></button>
+                <button type="button" id="btn-toggle-fullscreen" class="btn btn-sm btn-icon" title="Toàn màn hình" aria-label="Toàn màn hình"><i class="fa-solid fa-expand" aria-hidden="true"></i></button>
+                <button type="button" id="btn-guide-top" class="btn btn-sm btn-outline-subtle"><i class="fa-solid fa-book-open" aria-hidden="true"></i> Hướng dẫn</button>
+            </div>
         </div>
     </header>
 
-    <!-- Không gian chính -->
     <main class="main-wrapper">
 
-        <!-- ==============================================
-             MÀN HÌNH 1: MENU CHÍNH (GIAO DIỆN GÓC CẠNH 2 CỘT)
-             ============================================== -->
+        <!-- Màn hình 1: Menu chính -->
         <section id="screen-menu" class="screen-panel active">
             <div class="dossier-desk-layout">
 
-                <!-- CỘT TRÁI: THÔNG TIN CHÍNH & ĐIỀU KHIỂN -->
-                <div class="menu-minimal-card">
-                    <div class="dossier-folder-tab">BÀI TẬP SÁNG TẠO • 1911–1945</div>
-
+                <!-- Cột trái: Chân dung, tiêu đề, nhập tên và nút chơi -->
+                <div class="menu-stage-col">
                     <div class="dossier-hero-header">
-                        <div class="hero-portrait-frame">
-                            <img src="assets/images/bac_ho.jpg" alt="Chủ tịch Hồ Chí Minh (1890 – 1969)" class="hero-portrait-img" />
-                            <span class="photo-caption">Chủ tịch Hồ Chí Minh</span>
-                        </div>
+                        <figure class="hero-portrait-frame">
+                            <img src="assets/images/bac_ho.jpg" alt="Chủ tịch Hồ Chí Minh" width="320" height="400" class="hero-portrait-img" fetchpriority="high">
+                            <figcaption class="photo-caption">Chủ tịch Hồ Chí Minh (1890 đến 1969)</figcaption>
+                        </figure>
 
                         <div class="hero-title-group">
-                            <div class="academic-badge">MÔN: TƯ TƯỞNG HỒ CHÍ MINH</div>
-                            <h1 class="game-title">THEO DẤU CHÂN NGƯỜI</h1>
-                            <div class="game-tagline">Hành trình 30 năm tìm đường cứu nước (1911 – 1945)</div>
+                            <h1 class="game-title">THEO DẤU CHÂN NGƯỜI.</h1>
+                            <p class="game-tagline">Hành trình 30 năm tìm đường cứu nước (1911 đến 1945) qua 4 chương lịch sử và 12 văn kiện.</p>
                             <blockquote class="game-quote">“Không có gì quý hơn độc lập, tự do!”</blockquote>
                         </div>
                     </div>
 
-                    <!-- Ô nhập tên người chơi -->
-                    <div class="player-name-card">
-                        <label for="input-player-name" class="player-name-label">
-                            <span class="player-icon"><i class="fa-solid fa-user"></i></span>
-                            <span>TÊN NGƯỜI CHƠI:</span>
-                        </label>
-                        <div class="player-name-input-wrap">
-                            <input type="text" id="input-player-name" class="player-name-input" placeholder="Nhập tên của bạn..." maxlength="30" autocomplete="off" />
+                    <div class="player-name-field">
+                        <label for="input-player-name" class="player-name-label">Tên người chơi</label>
+                        <div class="player-name-row">
+                            <input type="text" id="input-player-name" name="playerName" class="player-name-input" placeholder="Nhập tên của bạn" maxlength="30" autocomplete="name">
+                            <button type="button" id="btn-start-game" class="btn btn-primary btn-hero">
+                                <i class="fa-solid fa-play" aria-hidden="true"></i> Chơi ngay
+                            </button>
                         </div>
                     </div>
 
-                    <!-- Cụm nút bấm góc cạnh -->
-                    <div class="menu-action-buttons">
-                        <button id="btn-start-game" class="btn btn-primary btn-hero">
-                            <i class="fa-solid fa-play"></i> CHƠI NGAY
+                    <div class="menu-sub-row">
+                        <button type="button" id="btn-select-chapter" class="btn btn-secondary">
+                            <i class="fa-solid fa-map" aria-hidden="true"></i> Chọn màn (4 chương)
                         </button>
-                        <div class="menu-sub-row">
-                            <button id="btn-select-chapter" class="btn btn-secondary">
-                                <i class="fa-solid fa-map"></i> Chọn Màn (4 Chương)
-                            </button>
-                            <button id="btn-open-museum" class="btn btn-secondary">
-                                <i class="fa-solid fa-scroll"></i> Văn Kiện (12)
-                            </button>
-                        </div>
+                        <button type="button" id="btn-open-museum" class="btn btn-secondary">
+                            <i class="fa-solid fa-scroll" aria-hidden="true"></i> Văn kiện (12)
+                        </button>
                     </div>
 
-                    <!-- Thông tin sinh viên thực hiện -->
-                    <div class="student-credit-line">
-                        <span><i class="fa-solid fa-user-graduate text-gold"></i> Sinh viên: <strong>Lương Nam Dương</strong> (MSV: 106964 - Lớp: KPM65DH)</span>
-                        <span class="credit-sep">•</span>
-                        <span><strong>Đỗ Vũ Minh Hiếu</strong> (MSV: 107705 - Lớp: KCK65DH)</span>
-                    </div>
+                    <dl class="student-credit-line">
+                        <div class="credit-item">
+                            <dt>Sinh viên thực hiện</dt>
+                            <dd><strong>Lương Nam Dương</strong> (MSV 106964, KPM65DH)</dd>
+                            <dd><strong>Đỗ Vũ Minh Hiếu</strong> (MSV 107705, KCK65DH)</dd>
+                        </div>
+                    </dl>
                 </div>
 
-                <!-- CỘT PHẢI: BẢNG XẾP HẠNG -->
-                <div id="home-leaderboard-section" class="home-leaderboard-card">
+                <!-- Cột phải: Bảng xếp hạng -->
+                <aside id="home-leaderboard-section" class="home-leaderboard-panel" aria-label="Bảng xếp hạng">
                     <div class="home-leaderboard-header">
                         <div class="home-leaderboard-title-group">
-                            <span class="home-leaderboard-icon"><i class="fa-solid fa-trophy text-gold"></i></span>
-                            <div>
-                                <h2 class="home-leaderboard-heading">BẢNG XẾP HẠNG</h2>
-                                <p class="home-leaderboard-desc">Điểm số và thời gian hoàn thành 4 màn</p>
-                            </div>
+                            <h2 class="home-leaderboard-heading">BẢNG XẾP HẠNG.</h2>
+                            <p class="home-leaderboard-desc">Điểm số và thời gian hoàn thành 4 màn chơi trên thiết bị này.</p>
                         </div>
-                        <button id="btn-clear-leaderboard-home" class="btn btn-sm btn-danger-subtle" title="Xóa bảng xếp hạng">
-                            <i class="fa-solid fa-trash-can"></i> Xóa Bảng
+                        <button type="button" id="btn-clear-leaderboard-home" class="btn btn-sm btn-danger-subtle" title="Xóa bảng xếp hạng">
+                            <i class="fa-solid fa-trash-can" aria-hidden="true"></i> Xóa bảng
                         </button>
                     </div>
 
@@ -149,11 +98,11 @@
                         <table class="leaderboard-table">
                             <thead>
                                 <tr>
-                                    <th style="width: 14%;">Hạng</th>
-                                    <th style="width: 38%;">Tên</th>
-                                    <th style="width: 16%;">Điểm</th>
-                                    <th style="width: 16%;">T.Gian</th>
-                                    <th style="width: 16%;">Ngày</th>
+                                    <th class="col-rank">Hạng</th>
+                                    <th class="col-name">Tên</th>
+                                    <th class="col-score">Điểm</th>
+                                    <th class="col-time">Thời gian</th>
+                                    <th class="col-date">Ngày</th>
                                 </tr>
                             </thead>
                             <tbody id="home-leaderboard-tbody">
@@ -161,131 +110,120 @@
                             </tbody>
                         </table>
                     </div>
-                </div>
+                </aside>
 
             </div>
         </section>
 
-        <!-- ==============================================
-             MÀN HÌNH 2: CHỌN MÀN CHƠI (4 CHƯƠNG)
-             ============================================== -->
+        <!-- Màn hình 2: Chọn màn chơi (4 chương) -->
         <section id="screen-chapter-select" class="screen-panel">
             <div class="section-header">
                 <div>
-                    <div class="section-kicker">1911 – 1945</div>
-                    <h2 class="section-title">Chọn Màn Chơi (4 Chương)</h2>
+                    <h2 class="section-title">CHỌN MÀN CHƠI (4 CHƯƠNG).</h2>
+                    <p class="section-subtitle">Chọn một giai đoạn lịch sử từ 1911 đến 1945 để bắt đầu.</p>
                 </div>
-                <button class="btn btn-secondary btn-back-menu"><i class="fa-solid fa-arrow-left"></i> Về Menu</button>
+                <button type="button" class="btn btn-secondary btn-back-menu"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Về menu</button>
             </div>
             <div id="chapter-cards-list" class="chapters-grid">
                 <!-- Rendered dynamically by JS -->
             </div>
         </section>
 
-        <!-- ==============================================
-             MÀN HÌNH 3: BỘ SƯU TẬP VĂN KIỆN
-             ============================================== -->
+        <!-- Màn hình 3: Bộ sưu tập văn kiện -->
         <section id="screen-museum" class="screen-panel">
             <div class="section-header">
                 <div>
-                    <div class="section-kicker">BỘ SƯU TẬP</div>
-                    <h2 class="section-title">12 Văn Kiện Lịch Sử</h2>
-                    <span id="museum-count-display" class="archive-counter-tag">Đã mở: 0/12 Văn kiện</span>
+                    <h2 class="section-title">12 VĂN KIỆN LỊCH SỬ.</h2>
+                    <p id="museum-count-display" class="archive-counter-tag">Đã mở: 0/12 Văn kiện</p>
                 </div>
-                <button class="btn btn-secondary btn-back-menu"><i class="fa-solid fa-arrow-left"></i> Về Menu</button>
+                <button type="button" class="btn btn-secondary btn-back-menu"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Về menu</button>
             </div>
             <div id="museum-grid" class="museum-grid">
                 <!-- Rendered dynamically by JS -->
             </div>
         </section>
 
-        <!-- ==============================================
-             MÀN HÌNH 4: KHÔNG GIAN GAME CANVAS FULLSCREEN
-             ============================================== -->
+        <!-- Màn hình 4: Không gian game canvas toàn màn hình -->
         <section id="screen-game" class="screen-panel fullscreen-mode">
-            <!-- Thanh HUD Góc Cạnh Đồng Bộ Với Menu -->
             <div class="hud-overlay-fullscreen">
                 <div class="hud-left">
                     <div id="hud-chapter-name" class="hud-chapter-title">Chương 1</div>
                     <div class="hud-stats">
                         <div class="hud-stat-pill hud-player-pill" title="Người chơi">
-                            <i class="fa-solid fa-user"></i>
+                            <i class="fa-solid fa-user" aria-hidden="true"></i>
                             <strong id="hud-player-name">Khách</strong>
                         </div>
                         <div class="hud-stat-pill hud-health-pill" title="Máu (100 HP)">
-                            <span class="hud-hp-icon"><i class="fa-solid fa-heart"></i></span>
+                            <span class="hud-hp-icon" aria-hidden="true"><i class="fa-solid fa-heart"></i></span>
                             <div class="hud-hp-track">
-                                <div id="hud-hp-fill" class="hud-hp-bar-fill high" style="width: 100%;"></div>
+                                <div id="hud-hp-fill" class="hud-hp-bar-fill high"></div>
                             </div>
-                            <span id="hud-hp-text" class="hud-hp-text">100</span>
+                            <span id="hud-hp-text" class="hud-hp-text num">100</span>
                         </div>
                         <div class="hud-stat-pill" title="Điểm">
-                            <i class="fa-solid fa-trophy text-gold"></i>
-                            <strong id="hud-score">0</strong>
+                            <i class="fa-solid fa-trophy hud-icon-accent" aria-hidden="true"></i>
+                            <strong id="hud-score" class="num">0</strong>
                         </div>
                         <div class="hud-stat-pill" title="Sao (Đủ 3 sao đổi vật phẩm)">
-                            <i class="fa-solid fa-star text-yellow"></i>
-                            <strong id="hud-stars">0</strong>
+                            <i class="fa-solid fa-star hud-icon-accent" aria-hidden="true"></i>
+                            <strong id="hud-stars" class="num">0</strong>
                         </div>
                         <div class="hud-stat-pill" title="Thời gian">
-                            <i class="fa-regular fa-clock"></i>
-                            <strong id="hud-timer">00:00</strong>
+                            <i class="fa-regular fa-clock" aria-hidden="true"></i>
+                            <strong id="hud-timer" class="num">00:00</strong>
                         </div>
                     </div>
                 </div>
 
-                <div id="game-notice" class="notice-badge"></div>
+                <div id="game-notice" class="notice-badge" role="status" aria-live="polite"></div>
 
                 <div class="hud-right">
-                    <button id="btn-game-toggle-bgm" class="btn btn-sm btn-icon-hud" title="Tắt / Bật Nhạc nền"><i class="fa-solid fa-music"></i></button>
-                    <button id="btn-game-sound-settings" class="btn btn-sm btn-icon-hud" title="Cài đặt âm lượng"><i class="fa-solid fa-sliders"></i></button>
-                    <button id="btn-game-sound" class="btn btn-sm btn-icon-hud" title="Tắt / Bật Toàn bộ âm thanh"><i class="fa-solid fa-volume-high"></i></button>
-                    <button id="btn-game-next-track" class="btn btn-sm btn-icon-hud" title="Đổi nhạc nền"><i class="fa-solid fa-forward-step"></i></button>
-                    <button id="btn-game-fullscreen" class="btn btn-sm btn-icon-hud" title="Toàn màn hình"><i class="fa-solid fa-expand"></i></button>
-                    <button class="btn btn-sm btn-danger-subtle btn-back-menu" title="Về Menu"><i class="fa-solid fa-xmark"></i> Thoát</button>
+                    <button type="button" id="btn-game-toggle-bgm" class="btn btn-sm btn-icon-hud" title="Tắt hoặc bật nhạc nền" aria-label="Tắt hoặc bật nhạc nền"><i class="fa-solid fa-music" aria-hidden="true"></i></button>
+                    <button type="button" id="btn-game-sound-settings" class="btn btn-sm btn-icon-hud" title="Cài đặt âm lượng" aria-label="Cài đặt âm lượng"><i class="fa-solid fa-sliders" aria-hidden="true"></i></button>
+                    <button type="button" id="btn-game-sound" class="btn btn-sm btn-icon-hud" title="Tắt hoặc bật toàn bộ âm thanh" aria-label="Tắt hoặc bật toàn bộ âm thanh"><i class="fa-solid fa-volume-high" aria-hidden="true"></i></button>
+                    <button type="button" id="btn-game-next-track" class="btn btn-sm btn-icon-hud" title="Đổi nhạc nền" aria-label="Đổi nhạc nền"><i class="fa-solid fa-forward-step" aria-hidden="true"></i></button>
+                    <button type="button" id="btn-game-fullscreen" class="btn btn-sm btn-icon-hud" title="Toàn màn hình" aria-label="Toàn màn hình"><i class="fa-solid fa-expand" aria-hidden="true"></i></button>
+                    <button type="button" class="btn btn-sm btn-hud-exit btn-back-menu" title="Về menu"><i class="fa-solid fa-xmark" aria-hidden="true"></i> Thoát</button>
                 </div>
             </div>
 
-            <!-- Gợi ý xoay ngang màn hình trên thiết bị di động -->
-            <div id="landscape-hint" class="landscape-hint" style="display: none;">
-                <span class="hint-icon"><i class="fa-solid fa-mobile-screen-button"></i></span>
-                <span>Xoay ngang màn hình để chơi dễ hơn!</span>
-                <button id="btn-close-hint" class="hint-close-btn" aria-label="Đóng"><i class="fa-solid fa-xmark"></i></button>
+            <div id="landscape-hint" class="landscape-hint" hidden>
+                <span class="hint-icon" aria-hidden="true"><i class="fa-solid fa-mobile-screen-button"></i></span>
+                <span>Xoay ngang màn hình để chơi dễ hơn.</span>
+                <button type="button" id="btn-close-hint" class="hint-close-btn" aria-label="Đóng gợi ý"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
             </div>
 
-            <!-- Canvas toàn màn hình -->
-            <canvas id="gameCanvas"></canvas>
+            <canvas id="gameCanvas" aria-label="Không gian trò chơi Theo Dấu Chân Người"></canvas>
 
-            <!-- Bàn phím ảo cảm ứng trên Mobile / Tablet -->
             <div class="mobile-controls-panel">
                 <div class="touch-dpad">
-                    <button id="btn-touch-left" class="touch-btn touch-btn-dpad" aria-label="Sang trái">
-                        <span><i class="fa-solid fa-caret-left"></i></span>
+                    <button type="button" id="btn-touch-left" class="touch-btn touch-btn-dpad" aria-label="Sang trái">
+                        <span><i class="fa-solid fa-caret-left" aria-hidden="true"></i></span>
                     </button>
-                    <button id="btn-touch-right" class="touch-btn touch-btn-dpad" aria-label="Sang phải">
-                        <span><i class="fa-solid fa-caret-right"></i></span>
+                    <button type="button" id="btn-touch-right" class="touch-btn touch-btn-dpad" aria-label="Sang phải">
+                        <span><i class="fa-solid fa-caret-right" aria-hidden="true"></i></span>
                     </button>
                 </div>
                 <div class="touch-actions">
-                    <button id="btn-touch-down" class="touch-btn touch-btn-crouch" aria-label="Cúi người ẩn nấp">
-                        <span><i class="fa-solid fa-shield-halved"></i></span>
-                        <span class="btn-subtext">NẤP</span>
+                    <button type="button" id="btn-touch-down" class="touch-btn touch-btn-crouch" aria-label="Cúi người ẩn nấp">
+                        <span><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></span>
+                        <span class="btn-subtext">Nấp</span>
                     </button>
-                    <button id="btn-touch-distract" class="touch-btn touch-btn-distract" aria-label="Ném sỏi">
-                        <span><i class="fa-solid fa-bullseye"></i></span>
-                        <span class="btn-subtext">SỎI (F)</span>
+                    <button type="button" id="btn-touch-distract" class="touch-btn touch-btn-distract" aria-label="Ném sỏi">
+                        <span><i class="fa-solid fa-bullseye" aria-hidden="true"></i></span>
+                        <span class="btn-subtext">Sỏi (F)</span>
                     </button>
-                    <button id="btn-touch-takedown" class="touch-btn touch-btn-takedown" style="display: none;" aria-label="Đánh ngất">
-                        <span><i class="fa-solid fa-hand-fist"></i></span>
-                        <span class="btn-subtext">HẠ (Q)</span>
+                    <button type="button" id="btn-touch-takedown" class="touch-btn touch-btn-takedown is-hidden-control" aria-label="Đánh ngất">
+                        <span><i class="fa-solid fa-hand-fist" aria-hidden="true"></i></span>
+                        <span class="btn-subtext">Hạ (Q)</span>
                     </button>
-                    <button id="btn-touch-interact" class="touch-btn touch-btn-interact" style="display: none;" aria-label="Tương tác">
-                        <span><i class="fa-solid fa-scroll"></i></span>
-                        <span class="btn-subtext">MỞ (E)</span>
+                    <button type="button" id="btn-touch-interact" class="touch-btn touch-btn-interact is-hidden-control" aria-label="Tương tác">
+                        <span><i class="fa-solid fa-scroll" aria-hidden="true"></i></span>
+                        <span class="btn-subtext">Mở (E)</span>
                     </button>
-                    <button id="btn-touch-jump" class="touch-btn touch-btn-jump" aria-label="Nhảy">
-                        <span><i class="fa-solid fa-caret-up"></i></span>
-                        <span class="btn-subtext">NHẢY</span>
+                    <button type="button" id="btn-touch-jump" class="touch-btn touch-btn-jump" aria-label="Nhảy">
+                        <span><i class="fa-solid fa-caret-up" aria-hidden="true"></i></span>
+                        <span class="btn-subtext">Nhảy</span>
                     </button>
                 </div>
             </div>
@@ -293,14 +231,11 @@
 
     </main>
 
-    <!-- ==============================================
-         MODAL 1: CHI TIẾT VĂN KIỆN & CÂU HỎI
-         ============================================== -->
-    <div id="modal-document" class="modal-overlay">
+    <!-- Modal 1: Chi tiết văn kiện & câu hỏi -->
+    <div id="modal-document" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-doc-title">
         <div class="modal-content modal-parchment-dossier">
-            <button class="modal-close-btn">&times;</button>
+            <button type="button" class="modal-close-btn" aria-label="Đóng">&times;</button>
             <div class="doc-header-banner">
-                <div class="doc-kicker">VĂN KIỆN LỊCH SỬ</div>
                 <h2 id="modal-doc-title">Tên Văn Kiện</h2>
                 <div id="modal-doc-meta" class="doc-meta"></div>
             </div>
@@ -309,232 +244,210 @@
 
             <div class="doc-columns">
                 <div class="doc-body-section">
-                    <h4><i class="fa-solid fa-landmark"></i> Bối Cảnh Lịch Sử</h4>
+                    <h3>Bối cảnh lịch sử</h3>
                     <p id="modal-doc-context"></p>
                 </div>
 
                 <div class="doc-body-section">
-                    <h4><i class="fa-solid fa-lightbulb"></i> Nội Dung Chính</h4>
+                    <h3>Nội dung chính</h3>
                     <p id="modal-doc-idea"></p>
                 </div>
             </div>
 
-            <!-- Khu vực câu hỏi trắc nghiệm -->
             <div id="modal-doc-quiz"></div>
 
             <div class="modal-footer-bar">
-                <button id="btn-resume-game" class="btn btn-primary">Tiếp Tục <i class="fa-solid fa-arrow-right"></i></button>
+                <button type="button" id="btn-resume-game" class="btn btn-primary">Tiếp tục</button>
             </div>
         </div>
     </div>
 
-    <!-- ==============================================
-         MODAL 2: QUA MÀN (VICTORY MODAL)
-         ============================================== -->
-    <div id="modal-victory" class="modal-overlay">
-        <div class="modal-content" style="text-align: center; max-width: 500px;">
-            <div class="victory-medal-row">
+    <!-- Modal 2: Qua màn -->
+    <div id="modal-victory" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="victory-title">
+        <div class="modal-content modal-narrow modal-centered">
+            <div class="victory-medal-row" aria-hidden="true">
                 <i class="fa-solid fa-star"></i>
                 <i class="fa-solid fa-star"></i>
                 <i class="fa-solid fa-star"></i>
             </div>
             <h2 id="victory-title" class="modal-heading-gold">QUA MÀN!</h2>
             <p id="victory-desc" class="modal-subtext"></p>
-            <div id="victory-score" class="victory-score-plaque"></div>
-            <div style="display: flex; justify-content: center; gap: 12px;">
-                <button class="btn btn-secondary btn-back-menu"><i class="fa-solid fa-arrow-left"></i> Về Menu</button>
-                <button id="btn-next-chapter" class="btn btn-primary">Màn Tiếp Theo <i class="fa-solid fa-arrow-right"></i></button>
+            <div id="victory-score" class="victory-score-plaque num"></div>
+            <div class="modal-actions-row">
+                <button type="button" class="btn btn-secondary btn-back-menu"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Về menu</button>
+                <button type="button" id="btn-next-chapter" class="btn btn-primary">Màn tiếp theo</button>
             </div>
         </div>
     </div>
 
-    <!-- ==============================================
-         MODAL 3: HOÀN THÀNH TRÒ CHƠI
-         ============================================== -->
-    <div id="modal-grand-victory" class="modal-overlay">
-        <div class="modal-content" style="max-width: 620px; text-align: center;">
-            <div class="victory-medal-row">
+    <!-- Modal 3: Hoàn thành toàn bộ trò chơi -->
+    <div id="modal-grand-victory" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="grand-victory-heading">
+        <div class="modal-content modal-medium modal-centered">
+            <div class="victory-medal-row" aria-hidden="true">
                 <i class="fa-solid fa-trophy"></i>
                 <i class="fa-solid fa-star"></i>
                 <i class="fa-solid fa-star"></i>
                 <i class="fa-solid fa-star"></i>
                 <i class="fa-solid fa-trophy"></i>
             </div>
-            <h2 class="modal-heading-gold" style="font-size: 1.8rem;">HOÀN THÀNH TRÒ CHƠI!</h2>
-            <p class="modal-subtext">Chúc mừng bạn đã vượt qua cả 4 màn chơi lịch sử!</p>
+            <h2 id="grand-victory-heading" class="modal-heading-gold modal-heading-lg">HOÀN THÀNH TRÒ CHƠI.</h2>
+            <p class="modal-subtext">Chúc mừng bạn đã vượt qua cả 4 màn chơi lịch sử.</p>
 
             <div class="grand-stats-grid">
                 <div class="grand-stat-box">
-                    <div class="grand-stat-label">Tổng Điểm</div>
-                    <div id="grand-score" class="grand-stat-value" style="color: var(--accent-gold);">0</div>
+                    <div class="grand-stat-label">Tổng điểm</div>
+                    <div id="grand-score" class="grand-stat-value stat-accent num">0</div>
                 </div>
                 <div class="grand-stat-box">
-                    <div class="grand-stat-label">Thời Gian</div>
-                    <div id="grand-time" class="grand-stat-value">00:00</div>
+                    <div class="grand-stat-label">Thời gian</div>
+                    <div id="grand-time" class="grand-stat-value num">00:00</div>
                 </div>
                 <div class="grand-stat-box">
-                    <div class="grand-stat-label">Văn Kiện</div>
-                    <div id="grand-docs-count" class="grand-stat-value">12/12</div>
+                    <div class="grand-stat-label">Văn kiện</div>
+                    <div id="grand-docs-count" class="grand-stat-value num">12/12</div>
                 </div>
                 <div class="grand-stat-box">
-                    <div class="grand-stat-label">Số Sao</div>
-                    <div id="grand-stars" class="grand-stat-value" style="color: var(--accent-gold);">0 ★</div>
+                    <div class="grand-stat-label">Số sao</div>
+                    <div id="grand-stars" class="grand-stat-value stat-accent num">0 ★</div>
                 </div>
             </div>
 
-            <!-- Thông báo tự động lưu điểm -->
             <div class="leaderboard-submit-box">
-                <div id="grand-save-notice" style="font-size: 0.92rem; font-weight: 700; color: #4ade80; font-family: var(--font-mono);">
-                    <i class="fa-solid fa-circle-check"></i> Đã lưu kết quả vào Bảng xếp hạng!
+                <div id="grand-save-notice" class="grand-save-notice">
+                    Đã lưu kết quả vào bảng xếp hạng.
                 </div>
             </div>
 
-            <div style="margin-top: 20px; display: flex; justify-content: center; gap: 14px; flex-wrap: wrap;">
-                <button id="btn-grand-view-leaderboard" class="btn btn-secondary"><i class="fa-solid fa-trophy text-gold"></i> Xem Bảng Xếp Hạng</button>
-                <button id="btn-restart-game" class="btn btn-primary"><i class="fa-solid fa-house"></i> Về Menu</button>
+            <div class="modal-actions-row">
+                <button type="button" id="btn-grand-view-leaderboard" class="btn btn-secondary"><i class="fa-solid fa-trophy" aria-hidden="true"></i> Xem bảng xếp hạng</button>
+                <button type="button" id="btn-restart-game" class="btn btn-primary"><i class="fa-solid fa-house" aria-hidden="true"></i> Về menu</button>
             </div>
         </div>
     </div>
 
-    <!-- ==============================================
-         MODAL 4: BẢNG XẾP HẠNG
-         ============================================== -->
-    <div id="modal-leaderboard" class="modal-overlay">
-        <div class="modal-content" style="max-width: 660px;">
-            <button class="modal-close-btn">&times;</button>
-            <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 6px; padding-right: 28px;">
-                <h3 class="modal-heading-gold" style="margin: 0; font-size: 1.35rem;"><i class="fa-solid fa-trophy"></i> BẢNG XẾP HẠNG</h3>
-                <button id="btn-clear-leaderboard" class="btn btn-sm btn-danger-subtle" title="Xóa bảng xếp hạng"><i class="fa-solid fa-trash-can"></i> Xóa Bảng</button>
+    <!-- Modal 4: Bảng xếp hạng -->
+    <div id="modal-leaderboard" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-lb-heading">
+        <div class="modal-content modal-wide">
+            <button type="button" class="modal-close-btn" aria-label="Đóng">&times;</button>
+            <div class="modal-header-split">
+                <h2 id="modal-lb-heading" class="modal-heading-gold">BẢNG XẾP HẠNG.</h2>
+                <button type="button" id="btn-clear-leaderboard" class="btn btn-sm btn-danger-subtle" title="Xóa bảng xếp hạng"><i class="fa-solid fa-trash-can" aria-hidden="true"></i> Xóa bảng</button>
             </div>
-            <p style="color: var(--text-muted); font-size: 0.86rem; margin-bottom: 14px;">Danh sách điểm cao nhất trên thiết bị này.</p>
+            <p class="modal-desc-muted">Danh sách điểm cao nhất trên thiết bị này.</p>
 
-            <div style="overflow-x: auto;">
+            <div class="leaderboard-table-wrap">
                 <table class="leaderboard-table">
                     <thead>
                         <tr>
-                            <th style="width: 15%;">Hạng</th>
-                            <th style="width: 37%;">Tên</th>
-                            <th style="width: 16%;">Điểm</th>
-                            <th style="width: 16%;">Thời Gian</th>
-                            <th style="width: 16%;">Ngày</th>
+                            <th class="col-rank">Hạng</th>
+                            <th class="col-name">Tên</th>
+                            <th class="col-score">Điểm</th>
+                            <th class="col-time">Thời gian</th>
+                            <th class="col-date">Ngày</th>
                         </tr>
                     </thead>
                     <tbody id="leaderboard-tbody"></tbody>
                 </table>
             </div>
 
-            <div style="margin-top: 18px; display: flex; justify-content: flex-end;">
-                <button class="btn btn-primary modal-close-btn" style="position: static; font-size: 0.9rem;">Đóng</button>
+            <div class="modal-footer-bar">
+                <button type="button" class="btn btn-primary modal-close-btn modal-close-inline">Đóng</button>
             </div>
         </div>
     </div>
 
-    <!-- ==============================================
-         MODAL 5: HƯỚNG DẪN CHƠI
-         ============================================== -->
-    <div id="modal-guide" class="modal-overlay">
-        <div class="modal-content" style="max-width: 580px;">
-            <button class="modal-close-btn">&times;</button>
-            <h3 class="modal-heading-gold" style="margin-bottom: 14px; font-size: 1.35rem;"><i class="fa-solid fa-gamepad"></i> HƯỚNG DẪN CHƠI</h3>
+    <!-- Modal 5: Hướng dẫn chơi -->
+    <div id="modal-guide" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-guide-heading">
+        <div class="modal-content modal-medium">
+            <button type="button" class="modal-close-btn" aria-label="Đóng">&times;</button>
+            <h2 id="modal-guide-heading" class="modal-heading-gold">HƯỚNG DẪN CHƠI.</h2>
             <ul class="tactical-guide-list">
-                <li><strong>Di chuyển & Nhảy:</strong> Phím <code>A</code> / <code>D</code> (hoặc <code>←</code> / <code>→</code>) để chạy; <code>W</code> / <code>Space</code> / <code>↑</code> để nhảy (bấm 2 lần nhảy đúp).</li>
+                <li><strong>Di chuyển và nhảy:</strong> Phím <code>A</code> / <code>D</code> (hoặc <code>←</code> / <code>→</code>) để chạy; <code>W</code> / <code>Space</code> / <code>↑</code> để nhảy (bấm 2 lần nhảy đúp).</li>
                 <li><strong>Ẩn nấp:</strong> Giữ <code>S</code> / <code>↓</code> tại thùng gỗ, bụi cây, vòm cửa để tránh đèn của lính gác.</li>
                 <li><strong>Ném sỏi (<code>F</code>):</strong> Tạo tiếng động dụ lính gác quay mặt đi hướng khác.</li>
                 <li><strong>Đánh ngất (<code>Q</code>):</strong> Đứng sát phía sau lưng lính gác để làm choáng 12 giây (<code>+150 điểm</code>).</li>
-                <li><strong>Đổi Sao Vàng (<code>E</code>):</strong> Nhặt đủ <strong>3 Sao Vàng</strong> để đổi với người liên lạc — nhận vật phẩm và <strong>mở cầu qua hố</strong>.</li>
+                <li><strong>Đổi Sao Vàng (<code>E</code>):</strong> Nhặt đủ <strong>3 Sao Vàng</strong> để đổi với người liên lạc, nhận vật phẩm và mở cầu qua hố.</li>
                 <li><strong>Vật phẩm hỗ trợ:</strong>
                     <div class="guide-supply-grid">
-                        <span><i class="fa-solid fa-shield-halved"></i> <strong>Áo Trấn Thủ:</strong> Đỡ 1 lần mất máu</span>
-                        <span><i class="fa-solid fa-bolt"></i> <strong>Dép Cao Su:</strong> Tăng tốc chạy & nhảy</span>
-                        <span><i class="fa-solid fa-user-secret"></i> <strong>Cải Trang:</strong> Qua mắt lính gác (12s)</span>
-                        <span><i class="fa-solid fa-kit-medical"></i> <strong>Lương Khô:</strong> Hồi +25 HP</span>
+                        <span><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> <strong>Áo Trấn Thủ:</strong> Đỡ 1 lần mất máu</span>
+                        <span><i class="fa-solid fa-bolt" aria-hidden="true"></i> <strong>Dép Cao Su:</strong> Tăng tốc chạy và nhảy</span>
+                        <span><i class="fa-solid fa-user-secret" aria-hidden="true"></i> <strong>Cải Trang:</strong> Qua mắt lính gác (12s)</span>
+                        <span><i class="fa-solid fa-kit-medical" aria-hidden="true"></i> <strong>Lương Khô:</strong> Hồi +25 HP</span>
                     </div>
                 </li>
                 <li><strong>Văn kiện (<code>E</code>):</strong> Nhặt cuộn giấy và trả lời câu hỏi nhận <code>+200 điểm</code>, <code>+25 HP</code>.</li>
             </ul>
-            <div style="margin-top: 18px; text-align: right;">
-                <button class="btn btn-primary modal-close-btn" style="position: static; font-size: 0.92rem;">Đóng</button>
+            <div class="modal-footer-bar">
+                <button type="button" class="btn btn-primary modal-close-btn modal-close-inline">Đóng</button>
             </div>
         </div>
     </div>
 
-    <!-- ==============================================
-         MODAL 6: HẾT MÁU (GAME OVER)
-         ============================================== -->
-    <div id="modal-game-over" class="modal-overlay">
-        <div class="modal-content modal-danger" style="max-width: 460px; text-align: center;">
-            <div class="game-over-icon" style="color: #dc2626;"><i class="fa-solid fa-triangle-exclamation"></i></div>
-            <h2 class="modal-title-danger">HẾT MÁU!</h2>
+    <!-- Modal 6: Hết máu (Game Over) -->
+    <div id="modal-game-over" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-gameover-heading">
+        <div class="modal-content modal-danger modal-narrow modal-centered">
+            <div class="game-over-icon" aria-hidden="true"><i class="fa-solid fa-triangle-exclamation"></i></div>
+            <h2 id="modal-gameover-heading" class="modal-title-danger">HẾT MÁU.</h2>
             <p class="modal-subtitle-danger">Nhân vật đã hết máu (0 / 100 HP).</p>
             <div class="game-over-info-box">
                 <p>Mẹo: Cúi nấp (<code>S</code>) tại thùng hàng, ném sỏi (<code>F</code>) đánh lạc hướng hoặc áp sát từ phía sau (<code>Q</code>).</p>
             </div>
-            <div style="display: flex; justify-content: center; margin-top: 20px; gap: 12px;">
-                <button id="btn-retry-level" class="btn btn-primary">
-                    <i class="fa-solid fa-rotate-right"></i> Chơi Lại
+            <div class="modal-actions-row">
+                <button type="button" id="btn-retry-level" class="btn btn-primary">
+                    <i class="fa-solid fa-rotate-right" aria-hidden="true"></i> Chơi lại
                 </button>
-                <button class="btn btn-secondary btn-back-menu">
-                    <i class="fa-solid fa-arrow-left"></i> Về Menu
+                <button type="button" class="btn btn-secondary btn-back-menu">
+                    <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Về menu
                 </button>
             </div>
         </div>
     </div>
 
-    <!-- ==============================================
-         MODAL 7: CÀI ĐẶT ÂM THANH
-         ============================================== -->
-    <div id="modal-sound-settings" class="modal-overlay">
-        <div class="modal-content" style="max-width: 460px;">
-            <button class="modal-close-btn">&times;</button>
-            <h3 class="modal-heading-gold" style="margin-bottom: 18px; font-size: 1.3rem;">
-                <i class="fa-solid fa-sliders"></i> CÀI ĐẶT ÂM THANH
-            </h3>
+    <!-- Modal 7: Cài đặt âm thanh -->
+    <div id="modal-sound-settings" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-sound-heading">
+        <div class="modal-content modal-narrow">
+            <button type="button" class="modal-close-btn" aria-label="Đóng">&times;</button>
+            <h2 id="modal-sound-heading" class="modal-heading-gold">CÀI ĐẶT ÂM THANH.</h2>
 
-            <!-- Nhạc Nền (BGM) -->
             <div class="sound-setting-group">
                 <div class="sound-setting-header">
-                    <span class="setting-title"><i class="fa-solid fa-music text-gold"></i> Nhạc Nền (BGM)</span>
-                    <button id="btn-modal-toggle-bgm" class="btn btn-sm btn-outline-subtle" title="Bật/Tắt nhạc nền">
-                        <i class="fa-solid fa-volume-high"></i> Đang Bật
+                    <label for="slider-bgm-volume" class="setting-title">Nhạc nền (BGM)</label>
+                    <button type="button" id="btn-modal-toggle-bgm" class="btn btn-sm btn-outline-subtle" title="Bật hoặc tắt nhạc nền">
+                        <i class="fa-solid fa-volume-high" aria-hidden="true"></i> Đang bật
                     </button>
                 </div>
                 <div class="sound-slider-wrap">
-                    <input type="range" id="slider-bgm-volume" min="0" max="100" value="35" class="audio-range-slider" />
-                    <span id="label-bgm-volume" class="slider-val-badge">35%</span>
+                    <input type="range" id="slider-bgm-volume" min="0" max="100" value="35" class="audio-range-slider">
+                    <span id="label-bgm-volume" class="slider-val-badge num">35%</span>
                 </div>
             </div>
 
-            <!-- Hiệu Ứng Âm Thanh (SFX) -->
-            <div class="sound-setting-group" style="margin-top: 14px;">
+            <div class="sound-setting-group">
                 <div class="sound-setting-header">
-                    <span class="setting-title"><i class="fa-solid fa-volume-high text-gold"></i> Hiệu Ứng (SFX)</span>
-                    <button id="btn-modal-toggle-sfx" class="btn btn-sm btn-outline-subtle" title="Bật/Tắt hiệu ứng">
-                        <i class="fa-solid fa-volume-high"></i> Đang Bật
+                    <label for="slider-sfx-volume" class="setting-title">Hiệu ứng (SFX)</label>
+                    <button type="button" id="btn-modal-toggle-sfx" class="btn btn-sm btn-outline-subtle" title="Bật hoặc tắt hiệu ứng">
+                        <i class="fa-solid fa-volume-high" aria-hidden="true"></i> Đang bật
                     </button>
                 </div>
                 <div class="sound-slider-wrap">
-                    <input type="range" id="slider-sfx-volume" min="0" max="100" value="45" class="audio-range-slider" />
-                    <span id="label-sfx-volume" class="slider-val-badge">45%</span>
+                    <input type="range" id="slider-sfx-volume" min="0" max="100" value="45" class="audio-range-slider">
+                    <span id="label-sfx-volume" class="slider-val-badge num">45%</span>
                 </div>
             </div>
 
-            <!-- Chuyển bài nhạc nền -->
-            <div class="sound-setting-group" style="margin-top: 14px; display: flex; justify-content: space-between; align-items: center;">
-                <span style="font-size: 0.88rem; color: var(--text-muted); font-family: var(--font-mono);">Đổi bài nhạc nền:</span>
-                <button id="btn-modal-next-track" class="btn btn-sm btn-secondary">
-                    <i class="fa-solid fa-forward-step"></i> Đổi Nhạc
+            <div class="sound-setting-group sound-setting-row">
+                <span class="setting-title">Đổi bài nhạc nền</span>
+                <button type="button" id="btn-modal-next-track" class="btn btn-sm btn-secondary">
+                    <i class="fa-solid fa-forward-step" aria-hidden="true"></i> Đổi nhạc
                 </button>
             </div>
 
-            <div style="margin-top: 20px; text-align: right;">
-                <button class="btn btn-primary modal-close-btn" style="position: static; font-size: 0.92rem; padding: 8px 20px;">
-                    Đóng
-                </button>
+            <div class="modal-footer-bar">
+                <button type="button" class="btn btn-primary modal-close-btn modal-close-inline">Đóng</button>
             </div>
         </div>
     </div>
 
-    <!-- Các kịch bản Script logic Game -->
     <script src="js/audio.js"></script>
     <script src="js/knowledge.js"></script>
     <script src="js/levels.js"></script>

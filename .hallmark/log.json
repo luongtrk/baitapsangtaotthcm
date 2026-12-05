@@ -1,0 +1,27 @@
+[
+ {
+  "mode": "redesign",
+  "depth": "full",
+  "scope": "app",
+  "shape": "app screen",
+  "theme": "Carnival",
+  "axes": "light/display-heavy/chromatic-yellow",
+  "hero": "app-stage",
+  "nav": "single-row archival masthead",
+  "footer": "none",
+  "imagery": "user-portrait",
+  "photos": [],
+  "entry": "index.html",
+  "fingerprint": "light-display-heavy-chromatic-yellow-app",
+  "sections": [
+   "menu",
+   "chapter-select",
+   "museum",
+   "game"
+  ],
+  "signature": "pinned portrait beside poster title and inline play action",
+  "waived": [],
+  "prompt": "Historical Vietnamese stealth platformer game menu, chapter selector, 12-document archive, and local leaderboard",
+  "date": "2026-12-05"
+ }
+]
